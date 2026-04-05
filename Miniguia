@@ -1,0 +1,43 @@
+1. Resumo Estruturado: O Coração do Código Limpo
+Escreva para Humanos: O princípio fundamental é que o código deve ser lido como uma prosa bem escrita
+. O computador ignora se o código é "sujo", mas outros desenvolvedores (e você mesmo no futuro) dependem da legibilidade para manter o sistema vivo
+.
+Nomenclatura e Intenção: Nomes de variáveis e funções devem revelar por que existem e o que fazem, sem precisar de comentários explicativos
+. Em Python, siga o padrão snake_case para funções e PascalCase para classes
+.
+Funções Pequenas e Focadas: Uma função deve realizar apenas uma tarefa e fazê-la bem (Princípio da Responsabilidade Única)
+. Se uma função tem muitos argumentos ou lógica aninhada profunda, ela deve ser dividida em partes menores
+.
+Heurísticas de Simplicidade:
+DRY (Don't Repeat Yourself): Toda regra de negócio deve ter uma representação única no sistema para evitar bugs em cascata durante atualizações
+.
+KISS (Keep It Simple, Stupid): A solução mais simples é geralmente a melhor; evite "sobre-engenharia"
+.
+YAGNI (You Aren't Gonna Need It): Não adicione funcionalidades baseadas em necessidades futuras hipotéticas
+.
+Cultura de Qualidade: Use o Git com commits atômicos (uma única mudança lógica por vez) e mensagens claras no modo imperativo
+. Adote o TDD (Desenvolvimento Guiado por Testes) para garantir que o código seja testável e confiável desde o nascimento
+.
+
+--------------------------------------------------------------------------------
+2. Glossário de Conceitos-Chave
+Clean Code: Conjunto de práticas que tornam o código fácil de ler, entender e manter
+.
+SOLID: Cinco princípios da POO que reduzem a rigidez e fragilidade do software
+.
+Refatoração: Processo de reestruturar o código existente para melhorar sua qualidade interna sem alterar seu comportamento externo
+.
+Dívida Técnica: O custo de escolher uma solução rápida e "suja" agora, que exigirá retrabalho oneroso no futuro
+.
+Conventional Commits: Uma convenção para mensagens de commit que cria um histórico legível por humanos e máquinas (ex: feat:, fix:)
+.
+Indentação: Organização visual obrigatória no Python (4 espaços) que define a estrutura lógica do programa
+.
+
+--------------------------------------------------------------------------------
+3. Prompts Reutilizáveis para Revisão
+Você pode usar estes comandos em ferramentas de IA para apoiar sua prática diária:
+Para Refatoração: "Analise esta função Python sob a ótica do SRP (Responsabilidade Única). Como posso dividi-la em partes menores e mais legíveis?"
+Para Nomenclatura: "Aqui está um trecho de código com nomes genéricos. Sugira nomes significativos baseados na intenção desta lógica."
+Para Commits: "Resuma estas alterações que fiz no código em uma mensagem de commit seguindo o padrão Conventional Commits e a regra 50/72."
+Para Simplicidade: "Este código viola o princípio DRY ou YAGNI? Explique como posso simplificar a lógica
