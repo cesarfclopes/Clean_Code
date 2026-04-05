@@ -1,0 +1,90 @@
+Prompts e respostas:
+
+crie tópicos para estudo de boas praticas de programação
+
+Com base nas fontes, aqui está um roteiro de estudo organizado para você dominar as boas práticas de programação:
+1. Fundamentos de Código Limpo (Clean Code)
+Nomes Significativos: Escolha nomes para variáveis, funções e classes que revelem sua intenção de forma direta e clara
+. Evite nomes genéricos como a, b ou temp
+.
+Funções Pequenas: Uma função deve realizar apenas uma tarefa e fazê-la bem
+. Limite também o número de argumentos para facilitar testes e leitura
+.
+Comentários Eficazes: Use comentários para explicar o "porquê" de algo complexo, e não o "como"
+. O ideal é que o código seja autoexplicativo, dispensando legendas óbvias
+.
+2. Princípios de Simplicidade
+DRY (Don't Repeat Yourself): Evite a duplicidade. Se você está copiando e colando código, abstraia essa lógica para uma função reutilizável
+.
+KISS (Keep It Simple, Stupid): Prefira sempre a solução mais simples e direta. Código complicado não é sinônimo de sofisticação
+.
+YAGNI (You Aren't Gonna Need It): Não adicione funcionalidades "para o futuro" até que elas sejam realmente necessárias agora
+.
+3. Princípios de Design e Arquitetura
+SOLID: Estude os cinco princípios da orientação a objetos, começando pelo de Responsabilidade Única (SRP), que diz que uma classe deve ter apenas um motivo para mudar
+.
+Padrões de Projeto (Design Patterns): Conheça soluções consagradas para problemas recorrentes, como o Singleton (instância única) ou o Observer (notificação de mudanças)
+.
+4. Processos e Ferramentas
+Controle de Versão (Git): Aprenda a fazer commits frequentes, atômicos e com mensagens descritivas no modo imperativo (ex: "faça x" em vez de "eu fiz x")
+.
+Testes Automatizados (TDD): Pratique escrever testes antes do código de produção para garantir que cada funcionalidade atenda às expectativas
+.
+Code Review: Use a revisão por colegas como oportunidade de aprendizado e para identificar bugs precocemente em um ambiente colaborativo
+
+
+Quero ver um exemplo prático de código sujo e limpo.
+
+Aqui está um exemplo prático baseado nos princípios de legibilidade e responsabilidade única:
+Código Sujo (Dirty Code)
+Este código usa nomes genéricos e faz duas coisas ao mesmo tempo: calcula e exibe o resultado.
+def calc(a, b):
+    # Calcula a média e mostra se passou
+    res = (a + b) / 2
+    if res >= 7:
+        print(f"Média {res}: Aprovado")
+    else:
+        print(f"Média {res}: Reprovado")
+Código Limpo (Clean Code)
+Aqui, os nomes explicam o propósito ("contam uma história") e cada função tem apenas uma responsabilidade.
+def calcular_media(nota1, nota2):
+    return (nota1 + nota2) / 2
+
+def verificar_e_mostrar_resultado(media):
+    if media >= 7:
+        print(f"Média {media}: Aprovado")
+    else:
+        print(f"Média {media}: Reprovado")
+
+# Uso
+media_final = calcular_media(8.5, 9.0)
+verificar_e_mostrar_resultado(media_final)
+O que mudou?
+Nomes Significativos: calc e res viraram calcular_media e media, facilitando o entendimento sem precisar de comentários.
+Responsabilidade Única: Se você precisar mudar apenas a forma de exibir o texto, não precisa mexer na lógica do cálculo
+
+Como aplicar o princípio DRY para evitar repetições no código?
+
+O princípio DRY (Don't Repeat Yourself) estabelece que cada peça de conhecimento ou lógica deve ter uma representação única e inequívoca no sistema
+. Na prática, se você está copiando e colando o mesmo código em vários lugares, deve extrair essa lógica para uma função ou classe reutilizável
+.
+Aqui está como transformar um código repetitivo em um código que segue o DRY:
+Violando o DRY (Repetitivo)
+Neste exemplo, a lógica de cálculo de desconto é escrita manualmente para cada produto, o que aumenta o risco de erro se a regra mudar
+.
+# Produto 1
+preco1 = 100
+total1 = preco1 * 0.9  # Desconto de 10%
+
+# Produto 2
+preco2 = 200
+total2 = preco2 * 0.9  # Desconto repetido
+Aplicando o DRY (Reutilizável)
+Centralizamos a regra em uma função. Se o desconto mudar para 15%, você altera apenas um lugar
+.
+def calcular_preco_com_desconto(preco):
+    return preco * 0.9
+
+total1 = calcular_preco_com_desconto(100)
+total2 = calcular_preco_com_desconto(200)
+Essa prática reduz o tamanho do código, facilita a compreensão e minimiza bugs durante futuras manutenções
